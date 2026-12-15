@@ -1,0 +1,53 @@
+material Gazebo/Grey
+{
+  technique
+  {
+    pass main
+    {
+      ambient 0.30 0.30 0.30 1.0
+      diffuse 0.70 0.70 0.70 1.0
+      specular 0.01 0.01 0.01 1.0 1.5
+    }
+  }
+}
+
+material Gazebo/DarkGrey
+{
+  technique
+  {
+    pass main
+    {
+      ambient 0.175 0.175 0.175 1.0
+      diffuse 0.175 0.175 0.175 1.0
+      specular 0.175 0.175 0.175 1.0 1.5
+    }
+  }
+}
+
+material Gazebo/OrangeTransparent
+{
+  technique
+  {
+    pass main
+    {
+      ambient 1.0 0.5088 0.0468 0.5
+      diffuse 1.0 0.5088 0.0468 0.5
+      specular 0.1 0.1 0.1 0.5 1.0
+      scene_blend alpha_blend
+      depth_write off
+    }
+  }
+}
+
+material AMR/CameraLightGrey
+{
+  technique
+  {
+    pass main
+    {
+      ambient 0.34 0.34 0.34 1.0
+      diffuse 0.74 0.74 0.74 1.0
+      specular 0.02 0.02 0.02 1.0 1.5
+    }
+  }
+}

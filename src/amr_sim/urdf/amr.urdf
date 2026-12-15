@@ -1,0 +1,314 @@
+<?xml version="1.0"?>
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="physical_wheels" default="false" />
+  <xacro:arg name="camera_enabled" default="true" />
+  <xacro:macro name="roller" params="wheel id xyz axis rpy">
+    <link name="${wheel}_roller_${id}">
+      <inertial>
+        <mass value="0.01" />
+        <inertia ixx="0.0000005" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001" />
+      </inertial>
+      <collision>
+        <geometry><cylinder radius="0.011" length="0.030" /></geometry>
+      </collision>
+    </link>
+    <joint name="${wheel}_roller_${id}_joint" type="continuous">
+      <parent link="${wheel}" />
+      <child link="${wheel}_roller_${id}" />
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <axis xyz="0 0 1" />
+      <limit effort="1000" velocity="31.4" />
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="omni_wheel" params="name joint mesh xyz yaw material">
+    <link name="${name}">
+      <xacro:if value="$(arg physical_wheels)"><inertial><mass value="0.09498" /><inertia ixx="0.00004" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003" /></inertial></xacro:if>
+      <xacro:unless value="$(arg physical_wheels)"><inertial><mass value="0.21498" /><inertia ixx="8.5835E-05" ixy="0" ixz="0" iyy="4.7833E-05" iyz="0" izz="4.7833E-05" /></inertial></xacro:unless>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry><mesh filename="package://amr_sim/meshes/${mesh}" /></geometry>
+        <material name="${material}"><color rgba="0.3 0.3 0.3 1" /></material>
+      </visual>
+      <xacro:unless value="$(arg physical_wheels)">
+        <collision><origin xyz="0 0 0" rpy="0 1.5708 0" /><geometry><cylinder radius="0.048" length="0.045" /></geometry></collision>
+      </xacro:unless>
+    </link>
+    <joint name="${joint}" type="continuous">
+      <origin xyz="${xyz}" rpy="0 0 ${yaw}" />
+      <parent link="base_link" /><child link="${name}" />
+      <limit effort="20.0" velocity="40.0" /><axis xyz="1 0 0" />
+    </joint>
+    <xacro:if value="$(arg physical_wheels)">
+      <xacro:roller wheel="${name}" id="01" xyz="-0.0085 0.0346 0.0149" axis="0 -0.3929 0.9196" rpy="0.4039 0 0" /><xacro:roller wheel="${name}" id="02" xyz="-0.0085 -0.0301 0.0227" axis="0 0.6001 0.8000" rpy="-0.6436 0 0" /><xacro:roller wheel="${name}" id="03" xyz="-0.0085 -0.0348 -0.0148" axis="0 -0.3927 0.9197" rpy="0.4038 0 0" /><xacro:roller wheel="${name}" id="04" xyz="-0.0085 -0.0046 -0.0374" axis="0 0.9928 -0.1197" rpy="-1.6908 0 0" /><xacro:roller wheel="${name}" id="05" xyz="-0.0085 0.0045 0.0375" axis="0 0.9928 -0.1197" rpy="-1.6908 0 0" /><xacro:roller wheel="${name}" id="06" xyz="-0.0085 0.0303 -0.0226" axis="0 0.6000 0.8000" rpy="-0.6435 0 0" />
+      <xacro:roller wheel="${name}" id="07" xyz="0.0085 0.0149 -0.0346" axis="0 -0.9196 -0.3929" rpy="1.9747 0 0" /><xacro:roller wheel="${name}" id="08" xyz="0.0085 0.0227 0.0301" axis="0 0.8000 -0.6001" rpy="-2.2143 0 0" /><xacro:roller wheel="${name}" id="09" xyz="0.0085 -0.0148 0.0348" axis="0 0.9197 0.3927" rpy="-1.1672 0 0" /><xacro:roller wheel="${name}" id="10" xyz="0.0085 -0.0374 0.0046" axis="0 0.1197 0.9928" rpy="-0.1200 0 0" /><xacro:roller wheel="${name}" id="11" xyz="0.0085 0.0375 -0.0045" axis="0 0.1197 0.9928" rpy="-0.1200 0 0" /><xacro:roller wheel="${name}" id="12" xyz="0.0085 -0.0226 -0.0303" axis="0 0.8000 -0.6000" rpy="-2.2143 0 0" />
+    </xacro:if>
+  </xacro:macro>
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.079599" rpy="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0295232949678545 3.88191049704723E-05 0.0082133180530643" rpy="0 0 0" />
+      <mass value="1.14733010103214" />
+      <inertia ixx="0.00155806042379443" ixy="1.40912151359178E-08" ixz="-4.00305995474525E-07" iyy="0.00135385809892682" iyz="1.66466283821975E-07" izz="0.00250750620578157" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_sim/meshes/base_link.STL" />
+      </geometry>
+      <material name="body_gray">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision name="low_chassis_collision">
+      <origin xyz="0 0 -0.0427" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.120" length="0.035" />
+      </geometry>
+    </collision>
+    <collision name="upper_chassis_collision">
+      <origin xyz="0 0 0.0564" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.130" length="0.1200" />
+      </geometry>
+    </collision>
+  </link>
+  <xacro:omni_wheel name="wheel_front_link" joint="wheel_front_joint" mesh="wheel_front_link.STL" xyz="-0.1363 0 -0.031599" yaw="-3.1416" material="wheel_black" />
+  <xacro:omni_wheel name="wheel_left_link" joint="wheel_left_joint" mesh="wheel_left_link.STL" xyz="0.10879 0.141505 -0.031599" yaw="1.0472" material="wheel_black_left" />
+  <xacro:omni_wheel name="wheel_right_link" joint="wheel_right_joint" mesh="wheel_right_link.STL" xyz="0.10879 -0.141505 -0.031599" yaw="-1.0472" material="wheel_black_right" />
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="-0.011631 -0.00068857 9.7146E-05" rpy="0 0 0" />
+      <mass value="0.030674" />
+      <inertia ixx="1.9002E-05" ixy="-2.6164E-07" ixz="-1.1364E-08" iyy="2.033E-06" iyz="2.0163E-12" izz="1.7905E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_sim/meshes/camera_link.STL" />
+      </geometry>
+      <material name="camera_light_gray">
+        <color rgba="0.90 0.90 0.90 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01253 -0.00009 0.00002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02528 0.0900 0.0252" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.1169 0.00016476 0.067433" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="camera_link" />
+  </joint>
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="-0.0082941 0 -0.021299" rpy="0 0 0" />
+      <mass value="0.1467" />
+      <inertia ixx="6.2272E-05" ixy="0" ixz="-1.8866E-05" iyy="0.00010967" iyz="0" izz="0.00012568" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_sim/meshes/lidar_link.STL" />
+      </geometry>
+      <material name="lidar_dark_gray">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.073005 -0.00029293 0.1326" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="lidar_link" />
+  </joint>
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>__CONTROL_CONFIG__</parameters>
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </gazebo>
+  <gazebo reference="base_link">
+    <mu1>0.5</mu1>
+    <mu2>0.5</mu2>
+    <kp>500000</kp>
+    <kd>60</kd>
+    <minDepth>0.00005</minDepth>
+    <maxVel>0.2</maxVel>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="wheel_front_link">
+      <mu1>0.0001</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>0 0 1</fdir1>
+    <kp>500000</kp>
+    <kd>60</kd>
+    <minDepth>0.00005</minDepth>
+    <maxVel>0.2</maxVel>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="wheel_left_link">
+      <mu1>0.0001</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>0 0 1</fdir1>
+    <kp>500000</kp>
+    <kd>60</kd>
+    <minDepth>0.00005</minDepth>
+    <maxVel>0.2</maxVel>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="wheel_right_link">
+      <mu1>0.0001</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>0 0 1</fdir1>
+    <kp>500000</kp>
+    <kd>60</kd>
+    <minDepth>0.00005</minDepth>
+    <maxVel>0.2</maxVel>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="lidar_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+    <disableFixedJointLumping>true</disableFixedJointLumping>
+  </gazebo>
+  <gazebo reference="camera_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+    <disableFixedJointLumping>true</disableFixedJointLumping>
+  </gazebo>
+  <gazebo reference="lidar_link">
+    <material>Gazebo/DarkGrey</material>
+    <sensor type="ray" name="amr_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>5</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="lidar_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <remapping>~/out:=/scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <xacro:if value="$(arg camera_enabled)">
+  <gazebo reference="camera_link">
+    <material>Gazebo/White</material>
+    <sensor type="camera" name="amr_camera">
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <camera name="head">
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>30.0</far>
+        </clip>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/</namespace>
+        </ros>
+        <camera_name>camera</camera_name>
+        <frame_name>camera_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  </xacro:if>
+  <gazebo reference="base_link">
+    <sensor name="amr_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <remapping>~/out:=/imu</remapping>
+        </ros>
+        <frame_name>base_link</frame_name>
+        <initial_orientation_as_reference>true</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="wheel_front_joint">
+      <command_interface name="velocity">
+        <param name="min">-40.0</param>
+        <param name="max">40.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wheel_left_joint">
+      <command_interface name="velocity">
+        <param name="min">-40.0</param>
+        <param name="max">40.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wheel_right_joint">
+      <command_interface name="velocity">
+        <param name="min">-40.0</param>
+        <param name="max">40.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <link name="camera_optical_frame" />
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679" />
+  </joint>
+  <gazebo>
+    <plugin name="ground_truth" filename="libgazebo_ros_p3d.so">
+      <ros>
+        <remapping>odom:=/odom_gz</remapping>
+      </ros>
+      <body_name>base_footprint</body_name>
+      <frame_name>world</frame_name>
+      <update_rate>30</update_rate>
+      <gaussian_noise>0</gaussian_noise>
+    </plugin>
+  </gazebo>
+</robot>

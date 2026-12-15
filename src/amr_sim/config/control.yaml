@@ -1,0 +1,11 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 50
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    wheel_effort_controller:
+      type: velocity_controllers/JointGroupVelocityController
+wheel_effort_controller:
+  ros__parameters:
+    joints: [wheel_front_joint, wheel_left_joint, wheel_right_joint]
