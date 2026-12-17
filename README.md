@@ -1,6 +1,6 @@
 # AMR Navigation Module Simulation
 
-A ROS 2 Humble / Gazebo environment for autonomous mobile robot (AMR) navigation module training, covering simulation, SLAM, and navigation.
+A ROS2 Humble / Gazebo environment for autonomous mobile robot (AMR) navigation module training, covering simulation, SLAM, and navigation.
 
 <p align="center">
   <img src="./images/amr-field-final.png" width="65%" alt="AMR Simulation">
@@ -9,7 +9,7 @@ A ROS 2 Humble / Gazebo environment for autonomous mobile robot (AMR) navigation
 ## Requirements
 
 - Ubuntu 22.04
-- ROS 2 Humble
+- ROS2 Humble
 - Gazebo Classic 11
 - RViz2
 - Cartographer
@@ -17,7 +17,7 @@ A ROS 2 Humble / Gazebo environment for autonomous mobile robot (AMR) navigation
 
 ## Installation
 
-Clone the repository and copy the ROS 2 packages into your workspace.
+Clone the repository and copy the ROS2 packages into your workspace.
 
 ```bash
 cd ~
@@ -259,11 +259,10 @@ You can change these in the Python example.
 
 ```text
 AMR-Navigation-Module-Simulation/
-├── code/
-│   └── src/
-│       ├── amr_pkg/
-│       ├── amr_sim/
-│       └── amr_slam/
+├── src/
+│   ├── amr_pkg/
+│   ├── amr_sim/
+│   └── amr_slam/
 ├── images/
 └── README.md
 ```
